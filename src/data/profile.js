@@ -11,7 +11,8 @@ export const personalInfo = {
   phoneHref: 'tel:+918849301601',
   github: 'https://github.com/PriyanshiGhadiya53',
   linkedin: 'https://linkedin.com/in/priyanshi-ghadiya-9b1906331',
-  resumePath: '/resume.pdf',
+  resumePath: '/WhatsApp%20Image%202026-12-24%20at%208.58.10%20PM%20(1).pdf',
+  resumeFileName: 'Priyanshi_Ghadiya_Resume.pdf',
   typingRoles: [
     'Full Stack Developer',
     'React Developer',

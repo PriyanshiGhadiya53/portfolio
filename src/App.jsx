@@ -67,27 +67,31 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Honest Resume download check: prevents Vite SPA fallback from saving index.html as .pdf
+  // Verify the PDF exists and download it with the clean filename
   const handleResumeClick = useCallback(async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(personalInfo.resumePath, { method: 'HEAD' });
+      const res = await fetch(personalInfo.resumePath, { method: 'GET' });
       const contentType = res.headers.get('content-type') || '';
-      if (res.ok && contentType.includes('pdf')) {
+      if (res.ok && !contentType.includes('text/html')) {
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.href = personalInfo.resumePath;
-        link.download = 'Priyanshi_Ghadiya_Resume.pdf';
+        link.href = blobUrl;
+        link.download = personalInfo.resumeFileName;
+        link.rel = 'noopener';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
         return;
       }
       setResumeToast(
-        'Resume PDF not found yet. Please add your file at public/resume.pdf to enable downloading.'
+        'Resume PDF could not be found. Please check that the PDF file is present in the public folder.'
       );
     } catch {
       setResumeToast(
-        'Unable to locate public/resume.pdf. Please make sure your resume PDF is added in the public folder.'
+        'Unable to download the resume PDF right now. Please try again.'
       );
     }
   }, []);
